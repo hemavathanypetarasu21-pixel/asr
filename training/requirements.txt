@@ -5,6 +5,7 @@ numpy
 jiwer
 wordfreq
 huggingface_hub
+datasets>=3.0,<4.0
 truststore
 openai-whisper==20250625
 transformers==4.46.3

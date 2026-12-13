@@ -52,19 +52,34 @@ def link(source: Path, destination: Path) -> None:
         shutil.copy2(source, destination)
 
 
+def approved_rows(frame: pd.DataFrame) -> pd.DataFrame:
+    """Keep legacy manifests unchanged and exclude unreviewed pseudo-labels."""
+    if "review_status" not in frame.columns:
+        return frame
+    status = frame["review_status"].fillna("").astype(str).str.strip().str.lower()
+    return frame.loc[status == "approved"].copy()
+
+
 def main() -> None:
     manifests = sorted(PREPARED.glob("*/manifest.csv"))
     if not manifests:
         raise SystemExit("No prepared manifests found. Run scripts/prepare_data.py first.")
-    if SPLITS.exists():
-        shutil.rmtree(SPLITS)
 
     parts = []
     for manifest in manifests:
         frame = pd.read_csv(manifest)
+        original_count = len(frame)
+        frame = approved_rows(frame)
+        if frame.empty:
+            print(f"skipping {manifest}: no reviewed-and-approved clips ({original_count} pending)")
+            continue
         frame["split"] = assign_groups(frame)
         parts.append(frame)
+    if not parts:
+        raise SystemExit("No approved prepared clips found. Review pseudo-labels before splitting.")
     data = pd.concat(parts, ignore_index=True)
+    if SPLITS.exists():
+        shutil.rmtree(SPLITS)
 
     for split, frame in data.groupby("split"):
         frame = frame.copy()

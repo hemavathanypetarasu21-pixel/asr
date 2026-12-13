@@ -41,9 +41,9 @@ export default function UserMenu({ profile, onNavigate }: { profile: Profile; on
     <div ref={menuRef} className="relative">
       {isOpen && (
         <div role="menu" className="card absolute bottom-full left-0 right-0 mb-2 overflow-hidden py-1 shadow-lg">
-          <div className="border-b border-line px-3 py-2">
-            <p className="truncate text-xs font-semibold text-heading">{profile.name}</p>
-            {hasDisplayName && <p className="truncate text-xs text-muted">{profile.email}</p>}
+          <div className="border-b border-line px-4 py-3">
+            <p className="truncate text-sm font-semibold text-heading">{profile.name}</p>
+            {hasDisplayName && <p className="truncate text-sm text-muted">{profile.email}</p>}
           </div>
           <Link
             role="menuitem"
@@ -52,11 +52,11 @@ export default function UserMenu({ profile, onNavigate }: { profile: Profile; on
               setIsOpen(false);
               onNavigate?.();
             }}
-            className="block px-3 py-2 text-sm text-ink hover:bg-subtle"
+            className="block px-4 py-2.5 text-[15px] text-ink transition-colors hover:bg-subtle"
           >
             Settings
           </Link>
-          <button role="menuitem" type="button" onClick={() => void signOut()} className="block w-full px-3 py-2 text-left text-sm text-danger hover:bg-danger-soft">
+          <button role="menuitem" type="button" onClick={() => void signOut()} className="block w-full px-4 py-2.5 text-left text-[15px] text-danger transition-colors hover:bg-danger-soft">
             Log out
           </button>
         </div>
@@ -66,12 +66,12 @@ export default function UserMenu({ profile, onNavigate }: { profile: Profile; on
         onClick={() => setIsOpen(!isOpen)}
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        className="flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left hover:bg-subtle"
+        className="flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors duration-200 hover:bg-subtle"
       >
         <Avatar name={profile.name} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-semibold text-heading">{profile.name}</span>
-          {hasDisplayName && <span className="block truncate text-xs text-muted">{profile.email}</span>}
+          <span className="block truncate text-[15px] font-semibold text-heading">{profile.name}</span>
+          {hasDisplayName && <span className="block truncate text-sm text-muted">{profile.email}</span>}
         </span>
         <svg className="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="m7 15 5-5 5 5" />

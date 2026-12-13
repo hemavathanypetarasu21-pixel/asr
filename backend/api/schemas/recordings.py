@@ -40,6 +40,8 @@ class RecordingResponse(RecordingFields):
     # The user's corrected transcript; the model's output stays in `analysis.transcript`.
     corrected_transcript: str | None = None
     corrected_at: datetime | None = None
+    # Set while a copy of this recording is in the speech dataset.
+    dataset_clip_id: str | None = None
 
     @classmethod
     def from_document(cls, document: dict) -> "RecordingResponse":

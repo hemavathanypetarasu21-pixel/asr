@@ -54,5 +54,6 @@ All `/speak`, `/upload` and `/recordings*` routes require `Authorization: Bearer
 4. Translation: Gemini (`translation_model`) translates the transcript to English.
 
 Whisper models download on first use (`tiny` ~72 MB, `medium` ~1.5 GB) and run one at a time.
+Fine-tuned Hugging Face models use CUDA with half-precision inference when available, and fall back to CPU otherwise.
 
 Interactive docs: `http://<SERVER_HOST>:<SERVER_PORT>/docs`.

@@ -32,6 +32,16 @@ async def save_transcript(recording_id: str, update: TranscriptUpdate, user: Use
     return await recordings.save_transcript(user, recording_id, update)
 
 
+@router.post("/{recording_id}/dataset", response_model=RecordingResponse)
+async def add_to_dataset(recording_id: str, user: User) -> RecordingResponse:
+    return await recordings.add_to_dataset(user, recording_id)
+
+
+@router.delete("/{recording_id}/dataset", response_model=RecordingResponse)
+async def remove_from_dataset(recording_id: str, user: User) -> RecordingResponse:
+    return await recordings.remove_from_dataset(user, recording_id)
+
+
 @router.delete("/{recording_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_recording(recording_id: str, user: User) -> None:
     await recordings.delete_recording(user, recording_id)

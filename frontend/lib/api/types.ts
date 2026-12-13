@@ -38,6 +38,8 @@ export type Recording = RecordingSettings & {
   /** The user's corrected transcript; the model's output stays in `analysis.transcript`. */
   corrected_transcript: string | null;
   corrected_at: string | null;
+  /** Set while a copy of this recording is in the speech dataset. */
+  dataset_clip_id: string | null;
 };
 
 export type RecordingPage = {

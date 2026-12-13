@@ -55,7 +55,7 @@ export default function DatasetWorkspace() {
   }));
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-3 px-4 py-4 sm:px-6">
+    <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:px-10">
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Summary">
         {[
           { label: "Clips", value: totalClips.toLocaleString() },
@@ -63,7 +63,7 @@ export default function DatasetWorkspace() {
           ...languageTotals.map((item) => ({ label: labelFor(languages, item.id), value: item.clips.toLocaleString() })),
         ].map((stat) => (
           <div key={stat.label} className="card px-3 py-2.5">
-            <p className="text-[11px] font-semibold text-muted">{stat.label}</p>
+            <p className="text-xs font-semibold text-muted">{stat.label}</p>
             <p className="text-lg font-bold text-heading">{stat.value}</p>
           </div>
         ))}
@@ -88,16 +88,16 @@ export default function DatasetWorkspace() {
             ))}
           </select>
         </label>
-        <p className="ml-auto text-xs text-muted" aria-live="polite">{isLoading ? "Loading…" : `${total.toLocaleString()} matching clips`}</p>
+        <p className="ml-auto text-sm text-muted" aria-live="polite">{isLoading ? "Loading…" : `${total.toLocaleString()} matching clips`}</p>
       </div>
 
-      {error && <p className="rounded-md bg-danger-soft p-2.5 text-xs text-danger" role="alert">{error}</p>}
+      {error && <p className="rounded-md bg-danger-soft p-2.5 text-sm text-danger" role="alert">{error}</p>}
 
       {!isLoading && clips.length === 0 && !error ? (
         <div className="card px-6 py-8 text-center">
-          <p className="text-[13px] font-semibold text-heading">No dataset clips</p>
-          <p className="mt-0.5 text-xs text-muted">
-            {totalClips === 0 ? "Import clips with training/scripts/upload_to_mongodb.py." : "No clips match these filters."}
+          <p className="text-[15px] font-semibold text-heading">No dataset clips</p>
+          <p className="mt-0.5 text-sm text-muted">
+            {totalClips === 0 ? "Add your own recordings from Chat or Insights, or import clips with training/scripts/upload_to_mongodb.py." : "No clips match these filters."}
           </p>
         </div>
       ) : (

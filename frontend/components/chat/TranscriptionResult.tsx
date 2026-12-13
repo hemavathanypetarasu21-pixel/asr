@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getApiErrorMessage } from "@/lib/api/client";
 import { saveTranscript } from "@/lib/api/endpoints";
 import type { Recording } from "@/lib/api/types";
 import { formatDuration } from "@/lib/format";
+import { routes } from "@/lib/routes";
 
 export type ResultStage = "saving" | "transcribing" | "done" | "error";
 
@@ -31,12 +33,14 @@ export default function TranscriptionResult({
   onRetry,
   onClear,
   onRecordingChange,
+  compact = false,
 }: {
   item: TranscriptionItem;
   languageLabel: string;
   onRetry: () => void;
   onClear: () => void;
   onRecordingChange: (recording: Recording) => void;
+  compact?: boolean;
 }) {
   const recording = item.recording;
   const savedText = recording?.corrected_transcript ?? recording?.analysis?.transcript ?? "";
@@ -76,7 +80,6 @@ export default function TranscriptionResult({
     setNotice(null);
     try {
       onRecordingChange(await saveTranscript(recording.id, draft));
-      setNotice({ tone: "ok", text: "Transcript saved. It also appears in Insights." });
     } catch (caught) {
       setNotice({ tone: "error", text: getApiErrorMessage(caught, "The transcript could not be saved.") });
     } finally {
@@ -85,22 +88,22 @@ export default function TranscriptionResult({
   }
 
   return (
-    <li className="grid gap-2.5 py-3 first:pt-0 last:pb-0">
-      <div className="flex flex-wrap items-center gap-2">
+    <li className={`grid gap-4 py-6 first:pt-0 last:pb-0 ${compact ? "lg:gap-2 lg:py-2" : ""}`}>
+      <div className={`flex flex-wrap items-center gap-3 ${compact ? "lg:gap-2" : ""}`}>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-semibold text-heading">{recording?.file_name ?? item.name}</p>
-          <p className="text-xs text-muted">
+          <p className={`truncate text-base font-semibold text-heading ${compact ? "lg:text-sm" : ""}`}>{recording?.file_name ?? item.name}</p>
+          <p className={`text-sm text-muted ${compact ? "lg:text-xs" : ""}`}>
             Language: <span className="font-medium text-ink">{languageLabel}</span>
             {recording && <> · {formatDuration(recording.duration)}</>}
             {" · "}{item.source === "speak" ? "Microphone" : "Uploaded file"}
           </p>
         </div>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${badge.className}`}>{badge.label}</span>
+        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.className} ${compact ? "lg:px-2 lg:py-0.5 lg:text-[10px]" : ""}`}>{badge.label}</span>
       </div>
 
       {isProcessing && (
-        <div className="flex items-center gap-2.5 rounded-md bg-subtle p-3 text-xs text-muted" role="status">
-          <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-brand border-t-transparent" aria-hidden="true" />
+        <div className="flex items-center gap-3 rounded-xl bg-subtle p-4 text-sm text-muted" role="status">
+          <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-brand border-t-transparent" aria-hidden="true" />
           {item.stage === "saving"
             ? "Saving your audio…"
             : "Processing your audio and generating the transcription. This can take a little while for longer clips."}
@@ -108,7 +111,7 @@ export default function TranscriptionResult({
       )}
 
       {item.stage === "error" && (
-        <div className="flex flex-wrap items-start justify-between gap-2 rounded-md bg-danger-soft p-2.5 text-xs text-danger" role="alert">
+        <div className="flex flex-wrap items-start justify-between gap-2 rounded-xl bg-danger-soft p-4 text-sm text-danger" role="alert">
           <span>{item.error}</span>
           <div className="flex gap-3">
             <button type="button" className="font-semibold underline" onClick={onRetry}>Try again</button>
@@ -118,43 +121,50 @@ export default function TranscriptionResult({
       )}
 
       {item.stage === "done" && recording && (
-        <>
-          <label className="field-label">
-            Transcription
-            <textarea
-              className="input min-h-24 resize-y leading-6"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="No speech was recognised. You can type the transcript here."
-              lang={recording.language === "tanglish" ? "ta-Latn" : "ms"}
-            />
-          </label>
-          {recording.analysis?.transcript_native && (
-            <p className="text-[11px] leading-4 text-muted" lang="ta">Tamil script: {recording.analysis.transcript_native}</p>
-          )}
-          <p className="text-[11px] text-muted">
-            {isEdited
-              ? "You have unsaved changes."
-              : recording.corrected_transcript
-                ? "Your corrected transcript is saved."
-                : "Correct any mistakes in the text, then save."}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn-primary" onClick={() => void save()} disabled={isSaving || !draft.trim()}>
-              {isSaving ? "Saving…" : "Save transcript"}
-            </button>
-            <button type="button" className="btn-secondary" onClick={() => void copy()} disabled={!draft}>Copy</button>
-            <button type="button" className="btn-secondary" onClick={() => setDraft(savedText)} disabled={!isEdited || isSaving}>Undo changes</button>
-            <button type="button" className="btn-secondary ml-auto" onClick={onClear} title="Removes it from this panel; the recording stays in Insights">
-              Clear
-            </button>
+        recording.corrected_transcript ? (
+          <div className="flex justify-end">
+            <Link href={routes.insights} className="btn-secondary">Insights</Link>
           </div>
-          {notice && (
-            <p className={`text-xs ${notice.tone === "ok" ? "text-accent" : "text-danger"}`} role={notice.tone === "error" ? "alert" : "status"}>
-              {notice.text}
+        ) : (
+          <>
+            <label className={`field-label ${compact ? "lg:gap-1 lg:text-xs" : ""}`}>
+              Transcription
+              <textarea
+                className={`input min-h-36 resize-y py-3 text-base leading-7 ${compact ? "lg:h-20 lg:min-h-20 lg:resize-none lg:px-3 lg:py-1.5 lg:text-sm lg:leading-5" : ""}`}
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                placeholder="No speech was recognised. You can type the transcript here."
+                lang={recording.language === "tanglish" ? "ta-Latn" : "ms"}
+              />
+            </label>
+            {recording.analysis?.transcript_native && (
+              <p className={`text-xs leading-5 text-muted ${compact ? "lg:truncate lg:leading-4" : ""}`} lang="ta">Tamil script: {recording.analysis.transcript_native}</p>
+            )}
+            <p className={`text-xs text-muted ${compact ? "lg:text-[11px] lg:leading-4" : ""}`}>
+              {isEdited ? "You have unsaved changes." : "Correct any mistakes in the text, then save."}
             </p>
-          )}
-        </>
+            <div className={`flex flex-wrap items-center justify-between gap-2 ${compact ? "lg:gap-1.5" : ""}`}>
+              <div className="flex items-center gap-2">
+                <button type="button" className={`btn-primary ${compact ? "lg:min-h-9 lg:px-3 lg:text-xs" : ""}`} onClick={() => void save()} disabled={isSaving || !draft.trim()}>
+                  {isSaving ? "Saving…" : "Save transcript"}
+                </button>
+                <Link href={routes.insights} className={`btn-secondary ${compact ? "lg:min-h-9 lg:px-3 lg:text-xs" : ""}`}>Insights</Link>
+              </div>
+              <div className="flex items-center gap-1">
+                <button type="button" className={`btn-secondary ${compact ? "lg:min-h-9 lg:px-2 lg:text-xs" : ""}`} onClick={() => void copy()} disabled={!draft}>Copy</button>
+                <button type="button" className={`btn-secondary ${compact ? "lg:min-h-9 lg:px-2 lg:text-xs" : ""}`} onClick={() => setDraft(savedText)} disabled={!isEdited || isSaving}>{compact ? "Undo" : "Undo changes"}</button>
+                <button type="button" className={`btn-secondary ${compact ? "lg:min-h-9 lg:px-2 lg:text-xs" : ""}`} onClick={onClear} title="Removes it from this panel; the recording stays in Insights">
+                  Clear
+                </button>
+              </div>
+            </div>
+            {notice && (
+              <p className={`text-sm ${notice.tone === "ok" ? "text-accent" : "text-danger"} ${compact ? "lg:text-xs" : ""}`} role={notice.tone === "error" ? "alert" : "status"}>
+                {notice.text}
+              </p>
+            )}
+          </>
+        )
       )}
     </li>
   );

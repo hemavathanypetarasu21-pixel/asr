@@ -57,6 +57,16 @@ export async function saveTranscript(id: string, transcript: string) {
   return data;
 }
 
+export async function addRecordingToDataset(id: string) {
+  const { data } = await apiClient.post<Recording>(`/recordings/${encodeURIComponent(id)}/dataset`);
+  return data;
+}
+
+export async function removeRecordingFromDataset(id: string) {
+  const { data } = await apiClient.delete<Recording>(`/recordings/${encodeURIComponent(id)}/dataset`);
+  return data;
+}
+
 export async function deleteRecording(id: string) {
   await apiClient.delete(`/recordings/${encodeURIComponent(id)}`);
 }

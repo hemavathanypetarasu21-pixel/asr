@@ -39,10 +39,10 @@ type Notice = { tone: "ok" | "error"; text: string } | null;
 
 function Section({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
-    <section className="card grid gap-4 p-4 md:grid-cols-[13rem_1fr]">
+    <section className="card grid gap-6 p-6 md:grid-cols-[15rem_minmax(0,1fr)]">
       <div>
-        <h2 className="text-[13px] font-semibold text-heading">{title}</h2>
-        <p className="mt-0.5 text-xs leading-5 text-muted">{description}</p>
+        <h2 className="text-[15px] font-semibold text-heading">{title}</h2>
+        <p className="mt-0.5 text-sm leading-6 text-muted">{description}</p>
       </div>
       <div className="min-w-0">{children}</div>
     </section>
@@ -52,7 +52,7 @@ function Section({ title, description, children }: { title: string; description:
 function NoticeText({ notice }: { notice: Notice }) {
   if (!notice) return null;
   return (
-    <p className={`mt-2 text-xs ${notice.tone === "ok" ? "text-accent" : "text-danger"}`} role={notice.tone === "ok" ? "status" : "alert"}>
+    <p className={`mt-2 text-sm ${notice.tone === "ok" ? "text-accent" : "text-danger"}`} role={notice.tone === "ok" ? "status" : "alert"}>
       {notice.text}
     </p>
   );
@@ -136,12 +136,12 @@ export default function SettingsWorkspace({ profile }: { profile: Profile }) {
   ];
 
   return (
-    <div className="mx-auto grid w-full max-w-4xl gap-3 px-4 py-5 sm:px-6">
+    <div className="mx-auto grid w-full max-w-5xl gap-6 px-4 py-6 sm:px-6 lg:px-10">
       <Section title="Profile" description="Your name is shown in the sidebar.">
         <form className="grid gap-3" onSubmit={profileForm.handleSubmit(saveProfile)} noValidate>
           <div className="flex items-center gap-3">
             <Avatar name={displayName || profile.email} size="lg" />
-            <div className="min-w-0 text-xs text-muted">
+            <div className="min-w-0 text-sm text-muted">
               <p className="truncate font-medium text-heading">{profile.email}</p>
               <p>Avatar uses your initials.</p>
             </div>
@@ -202,7 +202,7 @@ export default function SettingsWorkspace({ profile }: { profile: Profile }) {
       </Section>
 
       <Section title="API keys" description="Used to translate recordings. Stored encrypted and never shown again.">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="font-semibold text-heading">Gemini</span>
           {!keyStatus ? (
             <span className="text-muted">Loading…</span>
@@ -227,7 +227,7 @@ export default function SettingsWorkspace({ profile }: { profile: Profile }) {
             <button type="button" className="btn-danger" onClick={() => void removeApiKey()}>Remove</button>
           )}
         </form>
-        <p className="mt-2 text-xs text-muted">
+        <p className="mt-2 text-sm text-muted">
           Get a key at <span className="font-mono">aistudio.google.com/apikey</span>. It is checked with Gemini before saving.
         </p>
         <NoticeText notice={notices.apiKey ?? null} />

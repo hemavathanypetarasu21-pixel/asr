@@ -38,31 +38,43 @@ class FineTunedWhisper:
         from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
         self.processor = WhisperProcessor.from_pretrained(path)
-        self.model = WhisperForConditionalGeneration.from_pretrained(path).eval()
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.dtype = torch.float16 if self.device.type == "cuda" else torch.float32
+        self.model = WhisperForConditionalGeneration.from_pretrained(path).eval().to(
+            device=self.device, dtype=self.dtype
+        )
         tokenizer = self.processor.tokenizer
         self.start_token = tokenizer.convert_tokens_to_ids("<|startoftranscript|>")
         self.language_tokens = {code: tokenizer.convert_tokens_to_ids(f"<|{code}|>") for code in whisper.tokenizer.LANGUAGES}
 
     def features(self, window: np.ndarray) -> torch.Tensor:
-        return self.processor.feature_extractor(window, sampling_rate=SAMPLE_RATE, return_tensors="pt").input_features
+        features = self.processor.feature_extractor(window, sampling_rate=SAMPLE_RATE, return_tensors="pt").input_features
+        return features.to(device=self.device, dtype=self.dtype)
 
     def generate(self, audio: np.ndarray, task: str, language: str | None) -> str:
         texts = []
         for start in range(0, max(len(audio), 1), WINDOW_SAMPLES):
-            with torch.no_grad():
+            with torch.inference_mode():
                 ids = self.model.generate(
-                    self.features(audio[start : start + WINDOW_SAMPLES]), task=task, language=language, max_new_tokens=225
+                    self.features(audio[start : start + WINDOW_SAMPLES]),
+                    task=task,
+                    language=language,
+                    max_new_tokens=225,
+                    num_beams=1,
+                    no_repeat_ngram_size=3,
                 )
             texts.append(self.processor.batch_decode(ids, skip_special_tokens=True)[0].strip())
         return " ".join(text for text in texts if text)
 
     def language_probabilities(self, window: np.ndarray) -> dict[str, float]:
-        with torch.no_grad():
+        with torch.inference_mode():
             logits = self.model(
-                input_features=self.features(window), decoder_input_ids=torch.tensor([[self.start_token]])
+                input_features=self.features(window),
+                decoder_input_ids=torch.tensor([[self.start_token]], device=self.device),
             ).logits[0, -1]
         codes = list(self.language_tokens)
-        probabilities = torch.softmax(logits[[self.language_tokens[code] for code in codes]], dim=-1)
+        language_ids = torch.tensor([self.language_tokens[code] for code in codes], device=self.device)
+        probabilities = torch.softmax(logits[language_ids], dim=-1)
         return dict(zip(codes, probabilities.tolist()))
 
 
@@ -86,7 +98,23 @@ def get_model(model_id: str) -> "whisper.Whisper | FineTunedWhisper":
 def decode_audio(path: Path) -> np.ndarray:
     """Decodes any ffmpeg-readable file to 16 kHz mono float32, as Whisper expects."""
     result = subprocess.run(
-        [settings.FFMPEG_BINARY, "-nostdin", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", str(SAMPLE_RATE), "-"],
+        [
+            settings.FFMPEG_BINARY,
+            "-nostdin",
+            "-v",
+            "error",
+            "-i",
+            str(path),
+            "-af",
+            "loudnorm=I=-16:LRA=7:TP=-1.5",
+            "-f",
+            "s16le",
+            "-ac",
+            "1",
+            "-ar",
+            str(SAMPLE_RATE),
+            "-",
+        ],
         capture_output=True,
     )
     if result.returncode != 0 and not result.stdout:
@@ -107,6 +135,18 @@ def transcribe(
             language=language,
             initial_prompt=initial_prompt,
             fp16=model.device.type == "cuda",
+            temperature=0.0,
+            best_of=1,
+            beam_size=1,
+            patience=1.0,
+            length_penalty=1.0,
+            suppress_blank=True,
+            suppress_tokens=[-1],
+            condition_on_previous_text=False,
+            no_speech_threshold=0.6,
+            logprob_threshold=-1.0,
+            compression_ratio_threshold=2.4,
+            hallucination_silence_threshold=2.0,
         )
     return result["text"].strip()
 

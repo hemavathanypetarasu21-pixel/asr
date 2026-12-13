@@ -47,6 +47,21 @@
   ],
   "approved_needs_user_account": [
     {
+      "id": "zhagaramlabs_tamil_tanglish",
+      "name": "Zhagaram Labs Tamil & Tanglish Conversational Speech Corpus",
+      "url": "https://huggingface.co/datasets/zhagaramlabs/tamil-conversational-speech",
+      "language_pair": "tamil_english",
+      "licence": "zhagaram-labs-gated-research-and-commercial; gated terms prohibit redistributing or re-hosting raw audio outside the approved organization",
+      "access": "Hugging Face gated; explicit manual whitelist approval and login required",
+      "size": "Tanglish subset: 193,629 segments / 603.30 h; 97 Parquet shards; repository total 145 GB",
+      "format": "16 kHz, 16-bit mono audio in Parquet; segment, conversation, duration and language-score metadata",
+      "transcripts": "No transcript column in the published schema. Whisper pseudo-transcripts need manual review before training",
+      "speaker_ids": "No speaker IDs; conversation_id is used as the split group",
+      "code_mixed": "Tanglish subset; publisher tags code-switching using tanglish_score",
+      "role": "Local-only audio candidates; do not include in training until pseudo-labels are reviewed",
+      "downloaded": "No; scripts/fetch_zhagaram_tanglish.py streams a requested sample into ignored training/data/review/"
+    },
+    {
       "id": "magichub_malay_conversational",
       "name": "Malay Conversational Speech Corpus (MagicHub; SEACrowd loader asr_malcsc)",
       "url": "https://magichub.com/datasets/malay-conversational-speech-corpus/",
@@ -87,8 +102,7 @@
     {"name": "mesolitica/malaya-speech-malay-stt", "url": "https://huggingface.co/datasets/mesolitica/malaya-speech-malay-stt", "reason": "No licence stated; partly Google STT semi-supervised labels"},
     {"name": "MUCS 2021 (OpenSLR SLR103/SLR104)", "url": "https://openslr.org/104/", "reason": "Code-switched pairs are Hindi-English and Bengali-English only; SLR103 has no Tamil"},
     {"name": "BabelSpeech 50 h Malay colloquial", "url": null, "reason": "No source found that shows this dataset exists"},
-    {"name": "Zhagaram Labs Tamil/Tanglish conversational corpus", "url": null, "reason": "No source found that shows this dataset exists"},
     {"name": "Commercial corpora (Nexdata, Macgence, Defined.ai, Speechocean)", "url": null, "reason": "Paid licences"}
   ],
-  "known_gap": "No publicly downloadable, verifiable Tamil-English code-mixed speech corpus was found. Tamil-English test data must come from consented, hand-transcribed recordings made with the app."
+  "known_gap": "A verified but manually gated Tamil-English Tanglish speech corpus is available; its published schema has audio but no transcripts, so its clips require human review of pseudo-labels. Tamil-English test data must still come from consented, hand-transcribed recordings made with the app."
 }

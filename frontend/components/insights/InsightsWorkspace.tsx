@@ -41,37 +41,37 @@ export default function InsightsWorkspace() {
   }, [load]);
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-3 px-4 py-4 sm:px-6">
-      <section className="grid gap-3 sm:grid-cols-3" aria-label="Summary">
+    <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:px-10">
+      <section className="grid gap-4 sm:grid-cols-3" aria-label="Summary">
         {[
           { label: "Recordings", value: total },
           { label: "Analysed", value: analysed },
           { label: "Waiting for analysis", value: total - analysed },
         ].map((stat) => (
-          <div key={stat.label} className="card px-3 py-2.5">
-            <p className="text-[11px] font-semibold text-muted">{stat.label}</p>
-            <p className="text-lg font-bold text-heading">{stat.value}</p>
+          <div key={stat.label} className="card px-6 py-5 transition-shadow duration-200 hover:shadow-md">
+            <p className="text-sm font-medium text-muted">{stat.label}</p>
+            <p className="mt-1 text-3xl font-bold tracking-tight text-heading">{stat.value}</p>
           </div>
         ))}
       </section>
 
       <div className="flex items-center justify-between">
-        <h2 className="text-[13px] font-semibold text-heading">Recordings</h2>
+        <h2 className="text-xl font-semibold tracking-tight text-heading">Recordings</h2>
         <button type="button" className="btn-secondary" onClick={() => void load(0)} disabled={isLoading}>Refresh</button>
       </div>
 
-      {error && <p className="rounded-md bg-danger-soft p-2.5 text-xs text-danger" role="alert">{error}</p>}
+      {error && <p className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">{error}</p>}
 
       {isLoading && recordings.length === 0 ? (
-        <p className="card py-8 text-center text-xs text-muted" role="status">Loading recordings…</p>
+        <p className="card py-12 text-center text-[15px] text-muted" role="status">Loading recordings…</p>
       ) : recordings.length === 0 && !error ? (
-        <div className="card px-6 py-8 text-center">
-          <p className="text-[13px] font-semibold text-heading">No recordings yet</p>
-          <p className="mt-0.5 text-xs text-muted">Speak or upload audio in Chat, then analyse it here.</p>
-          <Link href={routes.chat} className="btn-primary mt-3">Go to chat</Link>
+        <div className="card px-6 py-12 text-center">
+          <p className="text-lg font-semibold text-heading">No recordings yet</p>
+          <p className="mt-1 text-[15px] text-muted">Speak or upload audio in Chat, then analyse it here.</p>
+          <Link href={routes.chat} className="btn-primary mt-5">Go to chat</Link>
         </div>
       ) : (
-        <ul className="grid gap-2">
+        <ul className="grid gap-3">
           {recordings.map((recording) => (
             <RecordingItem
               key={recording.id}

@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import BrandMark from "@/components/BrandMark";
+import BrandLogo from "@/components/BrandLogo";
+import { env } from "@/lib/env";
 import { routes, safeRedirectPath } from "@/lib/routes";
 import { createClient } from "@/lib/supabase/client";
 
@@ -68,9 +69,11 @@ export default function AuthForm({ mode, next }: { mode: AuthMode; next?: string
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center px-4 py-10">
       <section className="card w-full max-w-sm p-6 shadow-sm">
-        <BrandMark href={routes.home} />
+        <Link href={routes.home} aria-label={`${env.appName} home`} className="mx-auto block w-40">
+          <BrandLogo />
+        </Link>
         <h1 className="mt-5 text-lg font-semibold text-heading">
           {isSignup ? "Create your account" : "Log in"}
         </h1>

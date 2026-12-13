@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3508" height="4961" viewBox="0 0 1200 1697" role="img" aria-labelledby="poster-title poster-desc">
+  <title id="poster-title">LingoSync project poster</title>
+  <desc id="poster-desc">A3 portrait poster presenting LingoSync, a web-based speech recognition prototype for Malaysian Malay-English and Tamil-English code-switched speech.</desc>
+  <defs>
+    <linearGradient id="page" x2="0" y2="1">
+      <stop stop-color="#fafbff"/>
+      <stop offset="1" stop-color="#ebf0fd"/>
+    </linearGradient>
+    <linearGradient id="header" x2="1" y2="1">
+      <stop stop-color="#111340"/>
+      <stop offset="1" stop-color="#4931a0"/>
+    </linearGradient>
+    <linearGradient id="violet" x2="1">
+      <stop stop-color="#6946e8"/>
+      <stop offset="1" stop-color="#8b45d1"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1">
+      <stop stop-color="#285cc9"/>
+      <stop offset="1" stop-color="#187dab"/>
+    </linearGradient>
+    <linearGradient id="teal" x2="1">
+      <stop stop-color="#138b9d"/>
+      <stop offset="1" stop-color="#245baf"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#27345f" flood-opacity=".12"/>
+    </filter>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .title { font-weight: 700; fill: #fff; }
+      .sub { font-weight: 700; fill: #dce8ff; letter-spacing: .5px; }
+      .smallcaps { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #7b84a4; }
+      .cardtitle { font-size: 18px; font-weight: 700; fill: #fff; letter-spacing: .3px; }
+      .body { font-size: 15px; fill: #46516d; }
+      .bodydark { font-size: 15px; fill: #29365d; font-weight: 700; }
+      .tiny { font-size: 12px; fill: #63708d; }
+      .label { font-size: 12px; font-weight: 700; fill: #33447c; }
+      .result { font-size: 15px; font-weight: 700; fill: #29355f; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1697" fill="url(#page)"/>
+
+  <path d="M0 0h1200v292H0z" fill="url(#header)"/>
+  <circle cx="1110" cy="50" r="250" fill="none" stroke="#5148a8" stroke-width="2" opacity=".6"/>
+  <circle cx="980" cy="245" r="190" fill="none" stroke="#234b91" stroke-width="2" opacity=".55"/>
+  <circle cx="220" cy="280" r="150" fill="none" stroke="#743a83" stroke-width="2" opacity=".45"/>
+  <path d="M0 272c180-65 290-18 420 0s238 40 395-5 265-42 385-10v35H0z" fill="#6c45dd" opacity=".16"/>
+
+  <!-- Microphone and soundwave mark -->
+  <g transform="translate(63 48)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="28" y="12" width="42" height="76" rx="21" stroke="#f4f1ff" stroke-width="5"/>
+    <path d="M15 65v7a34 34 0 0 0 68 0v-7M49 106v19m-20 0h40" stroke="#cdbdff" stroke-width="5"/>
+    <path d="M40 43v18m12-29v40m12-30v21" stroke="#7859f3" stroke-width="5"/>
+    <path d="M1 34v24m12-33v41m12-28v15m88-19v24m12-38v52m12-34v16" stroke="#57c9ef" stroke-width="4"/>
+  </g>
+  <rect x="930" y="34" width="230" height="53" rx="18" fill="#fff"/>
+  <text x="1045" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#251d78">UUM</text>
+  <text x="1045" y="76" text-anchor="middle" font-size="9" font-weight="700" letter-spacing=".7" fill="#514c7d">UNIVERSITI UTARA MALAYSIA</text>
+  <text x="218" y="94" class="title" font-size="69">LingoSync</text>
+  <text x="222" y="128" class="sub" font-size="16">A WEB-BASED AUTOMATIC SPEECH RECOGNITION APPLICATION</text>
+  <text x="222" y="154" class="sub" font-size="16">FOR MALAY–ENGLISH AND TAMIL–ENGLISH CODE-SWITCHED SPEECH</text>
+  <rect x="218" y="182" width="681" height="45" rx="22" fill="#37316f" stroke="#7973b6"/>
+  <text x="558" y="211" text-anchor="middle" font-size="19" font-weight="700" font-style="italic" fill="#fff">Speak naturally. Understand every switch.</text>
+  <text x="50" y="267" font-size="12" font-weight="700" letter-spacing="1.1" fill="#c6caff">MALAYSIAN MULTILINGUAL SPEECH TECHNOLOGY</text>
+  <text x="1150" y="267" text-anchor="end" font-size="12" font-weight="700" fill="#c6caff">PROJECT POSTER  •  2026</text>
+
+  <!-- Student and supervisors -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="307" width="1120" height="67" rx="18" fill="#fff" stroke="#e2e7f3"/>
+  </g>
+  <text x="62" y="329" class="smallcaps">STUDENT</text>
+  <text x="62" y="353" font-size="16" font-weight="700" fill="#20264e">Hemavathany Petarasu  •  299733</text>
+  <path d="M428 320v41M823 320v41" stroke="#e5e9f4"/>
+  <text x="450" y="329" class="smallcaps">SUPERVISOR</text>
+  <text x="450" y="353" font-size="15" font-weight="700" fill="#20264e">Prof. Madya Dr. Hishamudin Bin Isam</text>
+  <text x="845" y="329" class="smallcaps">CO-SUPERVISOR</text>
+  <text x="845" y="353" font-size="15" font-weight="700" fill="#20264e">Dr. Derraz Radwhane</text>
+
+  <!-- Background and workflow cards -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="398" width="535" height="250" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M58 398h499a18 18 0 0 1 18 18v30H40v-30a18 18 0 0 1 18-18z" fill="url(#violet)"/>
+    <rect x="595" y="398" width="565" height="250" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M613 398h529a18 18 0 0 1 18 18v30H595v-30a18 18 0 0 1 18-18z" fill="url(#blue)"/>
+  </g>
+  <circle cx="69" cy="422" r="14" fill="#fff"/><text x="69" y="427" text-anchor="middle" font-size="12" font-weight="700" fill="#6044d8">01</text>
+  <text x="93" y="428" class="cardtitle">BACKGROUND &amp; AIM</text>
+  <text x="624" y="427" class="cardtitle">SYSTEM WORKFLOW</text>
+  <text x="62" y="477" class="body">
+    <tspan x="62" dy="0">Malaysian conversations may move between Malay, English</tspan>
+    <tspan x="62" dy="22">and Tamil within the same utterance. Mixed vocabulary,</tspan>
+    <tspan x="62" dy="22">pronunciation and language switching can challenge</tspan>
+    <tspan x="62" dy="22">general-purpose speech recognition.</tspan>
+  </text>
+  <text x="62" y="576" class="bodydark">
+    <tspan x="62" dy="0">LingoSync explores a focused web workflow for capturing,</tspan>
+    <tspan x="62" dy="22">transcribing and translating Manglish and Tanglish speech.</tspan>
+  </text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#f3f6ff" stroke="#e1e7f6">
+      <rect x="615" y="462" width="165" height="73" rx="13"/><rect x="795" y="462" width="165" height="73" rx="13"/><rect x="975" y="462" width="165" height="73" rx="13"/>
+      <rect x="615" y="551" width="165" height="73" rx="13"/><rect x="795" y="551" width="165" height="73" rx="13"/><rect x="975" y="551" width="165" height="73" rx="13"/>
+    </g>
+    <g fill="#6c4ee8">
+      <circle cx="637" cy="484" r="12"/><circle cx="817" cy="484" r="12"/><circle cx="997" cy="484" r="12"/>
+      <circle cx="637" cy="573" r="12"/><circle cx="817" cy="573" r="12"/><circle cx="997" cy="573" r="12"/>
+    </g>
+    <g text-anchor="middle" font-size="12" font-weight="700" fill="#fff">
+      <text x="637" y="488">1</text><text x="817" y="488">2</text><text x="997" y="488">3</text>
+      <text x="637" y="577">4</text><text x="817" y="577">5</text><text x="997" y="577">6</text>
+    </g>
+    <g font-size="11" font-weight="700" fill="#293565">
+      <text x="653" y="482">RECORD / UPLOAD</text><text x="833" y="482">SAVE AUDIO</text><text x="1013" y="482">PREPARE</text>
+      <text x="627" y="595">RECOGNISE</text><text x="807" y="595">TRANSLATE</text><text x="987" y="595">REVIEW</text>
+    </g>
+    <g font-size="10.5" fill="#62708d">
+      <text x="627" y="512">Mic or audio file</text><text x="807" y="512">MongoDB</text><text x="987" y="512">FFmpeg · 16 kHz</text>
+      <text x="627" y="612">Whisper + dialect</text><text x="807" y="612">Gemini English</text><text x="987" y="612">Correct and save</text>
+    </g>
+    <g font-size="24" font-weight="700" fill="#5d67c8" text-anchor="middle">
+      <text x="787" y="504">›</text><text x="967" y="504">›</text><text x="787" y="593">›</text><text x="967" y="593">›</text>
+      <text x="1124" y="548">↓</text>
+    </g>
+  </g>
+
+  <!-- Objectives and features -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="668" width="535" height="235" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M58 668h499a18 18 0 0 1 18 18v30H40v-30a18 18 0 0 1 18-18z" fill="#8c39c7"/>
+    <rect x="595" y="668" width="565" height="235" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M613 668h529a18 18 0 0 1 18 18v30H595v-30a18 18 0 0 1 18-18z" fill="#197fae"/>
+  </g>
+  <circle cx="69" cy="692" r="14" fill="#fff"/><text x="69" y="697" text-anchor="middle" font-size="12" font-weight="700" fill="#8c39c7">03</text>
+  <text x="93" y="698" class="cardtitle">PROJECT OBJECTIVES</text>
+  <circle cx="624" cy="692" r="14" fill="#fff"/><text x="624" y="697" text-anchor="middle" font-size="12" font-weight="700" fill="#197fae">04</text>
+  <text x="648" y="698" class="cardtitle">KEY FEATURES</text>
+  <g fill="#8c39c7">
+    <circle cx="67" cy="748" r="4"/><circle cx="67" cy="803" r="4"/><circle cx="67" cy="858" r="4"/>
+  </g>
+  <text x="83" y="753" class="body"><tspan x="83">Develop a web application for recording or uploading</tspan><tspan x="83" dy="20">Malaysian code-switched speech.</tspan></text>
+  <text x="83" y="808" class="body"><tspan x="83">Integrate Whisper transcription, dialect detection</tspan><tspan x="83" dy="20">and English translation.</tspan></text>
+  <text x="83" y="863" class="body"><tspan x="83">Measure a pretrained baseline with WER and CER;</tspan><tspan x="83" dy="20">prepare a pathway for future model adaptation.</tspan></text>
+  <g fill="#f2f8ff" stroke="#dcecf7">
+    <rect x="617" y="731" width="245" height="62" rx="13"/><rect x="882" y="731" width="245" height="62" rx="13"/>
+    <rect x="617" y="806" width="245" height="62" rx="13"/><rect x="882" y="806" width="245" height="62" rx="13"/>
+  </g>
+  <g>
+    <circle cx="644" cy="762" r="14" fill="#6550d7"/><circle cx="909" cy="762" r="14" fill="#1f74c6"/>
+    <circle cx="644" cy="837" r="14" fill="#a340be"/><circle cx="909" cy="837" r="14" fill="#1096a4"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+    <text x="644" y="767">A</text><text x="909" y="767">D</text><text x="644" y="842">T</text><text x="909" y="842">+</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#25375d">
+    <text x="669" y="755">CODE-SWITCHED ASR</text><text x="934" y="755">DIALECT AWARE</text>
+    <text x="669" y="830">TAMIL DISPLAY</text><text x="934" y="830">ENGLISH TRANSLATION</text>
+  </g>
+  <g font-size="12" fill="#65718d">
+    <text x="669" y="776">Manglish + Tanglish</text><text x="934" y="776">Language-informed output</text>
+    <text x="669" y="851">Romanised transcript</text><text x="934" y="851">Gemini; local fallback</text>
+  </g>
+
+  <!-- Technology and baseline evaluation -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="923" width="535" height="270" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M58 923h499a18 18 0 0 1 18 18v30H40v-30a18 18 0 0 1 18-18z" fill="#3a4ca8"/>
+    <rect x="595" y="923" width="565" height="270" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M613 923h529a18 18 0 0 1 18 18v30H595v-30a18 18 0 0 1 18-18z" fill="#c54c88"/>
+  </g>
+  <circle cx="69" cy="947" r="14" fill="#fff"/><text x="69" y="952" text-anchor="middle" font-size="12" font-weight="700" fill="#3a4ca8">05</text>
+  <text x="93" y="953" class="cardtitle">TECHNOLOGY STACK</text>
+  <circle cx="624" cy="947" r="14" fill="#fff"/><text x="624" y="952" text-anchor="middle" font-size="12" font-weight="700" fill="#c54c88">06</text>
+  <text x="648" y="953" class="cardtitle">BASELINE EVALUATION</text>
+  <g fill="#f5f6ff">
+    <rect x="62" y="985" width="486" height="34" rx="9"/><rect x="62" y="1024" width="486" height="34" rx="9"/>
+    <rect x="62" y="1063" width="486" height="34" rx="9"/><rect x="62" y="1102" width="486" height="34" rx="9"/>
+    <rect x="62" y="1141" width="486" height="34" rx="9"/>
+  </g>
+  <g class="label">
+    <text x="75" y="1007">Frontend</text><text x="75" y="1046">Backend</text><text x="75" y="1085">Speech pipeline</text>
+    <text x="75" y="1124">Translation</text><text x="75" y="1163">Data &amp; authentication</text>
+  </g>
+  <g font-size="13" fill="#4e5974">
+    <text x="222" y="1007">Next.js · React · Tailwind CSS</text><text x="222" y="1046">Python · FastAPI</text>
+    <text x="222" y="1085">OpenAI Whisper · FFmpeg</text><text x="222" y="1124">Google Gemini API</text>
+    <text x="222" y="1163">MongoDB / GridFS · Supabase</text>
+  </g>
+  <text x="618" y="985" font-size="12" font-weight="700" fill="#5a6682">PRETRAINED WHISPER TINY  •  150 TEST CLIPS / LANGUAGE PAIR</text>
+  <rect x="617" y="1010" width="521" height="71" rx="13" fill="#fff2f8" stroke="#f2d5e4"/>
+  <text x="635" y="1034" font-size="12" font-weight="700" fill="#7d4261">AUTO LANGUAGE DETECTION</text>
+  <text x="635" y="1060" font-size="16" font-weight="700" fill="#382849">54 / 150 Tamil–English clips misidentified  •  36%</text>
+  <rect x="617" y="1093" width="521" height="61" rx="13" fill="#f0f3ff" stroke="#dbe2fb"/>
+  <text x="635" y="1116" font-size="12" font-weight="700" fill="#47559b">FORCED TAMIL LANGUAGE TOKEN</text>
+  <text x="635" y="1140" class="result">WER  110.2% → 97.6%   •   CER  44.4% → 34.4%</text>
+  <text x="618" y="1177" font-size="13" font-style="italic" fill="#59647f">Language forcing improved this baseline; errors remain high.</text>
+
+  <!-- Limitations and development potential -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="1213" width="535" height="222" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M58 1213h499a18 18 0 0 1 18 18v30H40v-30a18 18 0 0 1 18-18z" fill="#67708e"/>
+    <rect x="595" y="1213" width="565" height="222" rx="18" fill="#fff" stroke="#e1e7f2"/>
+    <path d="M613 1213h529a18 18 0 0 1 18 18v30H595v-30a18 18 0 0 1 18-18z" fill="url(#teal)"/>
+  </g>
+  <circle cx="69" cy="1237" r="14" fill="#fff"/><text x="69" y="1242" text-anchor="middle" font-size="12" font-weight="700" fill="#67708e">07</text>
+  <text x="93" y="1243" class="cardtitle">LIMITATIONS</text>
+  <circle cx="624" cy="1237" r="14" fill="#fff"/><text x="624" y="1242" text-anchor="middle" font-size="12" font-weight="700" fill="#148b9c">08</text>
+  <text x="648" y="1243" class="cardtitle">DEVELOPMENT POTENTIAL</text>
+  <g fill="#7a83a1"><circle cx="67" cy="1295" r="4"/><circle cx="67" cy="1340" r="4"/><circle cx="67" cy="1385" r="4"/></g>
+  <text x="83" y="1300" class="body"><tspan x="83">No public, usable-licence Tamil–English code-</tspan><tspan x="83" dy="19">mixed corpus was verified.</tspan></text>
+  <text x="83" y="1345" class="body"><tspan x="83">Tamil read speech does not fully represent</tspan><tspan x="83" dy="19">spontaneous code-switching.</tspan></text>
+  <text x="83" y="1390" class="body"><tspan x="83">CPU inference can make larger Whisper models slow.</tspan></text>
+  <g fill="#1599a6"><circle cx="622" cy="1295" r="4"/><circle cx="622" cy="1340" r="4"/><circle cx="622" cy="1385" r="4"/></g>
+  <text x="638" y="1300" class="body"><tspan x="638">Collect consented, human-verified Malaysian</tspan><tspan x="638" dy="19">code-switched speech.</tspan></text>
+  <text x="638" y="1345" class="body"><tspan x="638">Fine-tune Whisper with LoRA; evaluate on</tspan><tspan x="638" dy="19">speaker-independent test data.</tspan></text>
+  <text x="638" y="1390" class="body"><tspan x="638">Explore faster inference, streaming and more languages.</tspan></text>
+
+  <!-- Conclusion -->
+  <rect x="40" y="1453" width="1120" height="97" rx="22" fill="#17194d"/>
+  <rect x="61" y="1471" width="8" height="61" rx="4" fill="#50d5de"/>
+  <text x="91" y="1490" font-size="13" font-weight="700" letter-spacing="1" fill="#9de9ed">CONCLUSION</text>
+  <text x="91" y="1517" font-size="15" fill="#fff">
+    <tspan x="91">LingoSync demonstrates an integrated prototype for code-switched speech analysis. Baseline results support language-informed</tspan>
+    <tspan x="91" dy="21">recognition, while remaining errors highlight the need for local data and further model adaptation.</tspan>
+  </text>
+  <text x="600" y="1590" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1" fill="#42517b">EMPOWERING MULTILINGUAL COMMUNICATION IN MALAYSIA</text>
+</svg>

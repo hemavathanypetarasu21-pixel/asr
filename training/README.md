@@ -8,6 +8,7 @@ Improves LingoSync's speech recognition for Malaysian **Malay-English** and **Ta
 datasets.json                         every dataset considered: source URL, licence, size, why used or excluded
 vocabulary/malaysian_code_mixed_vocabulary.json   Malay / English / Tamil colloquial and academic terms
 scripts/prepare_data.py               raw corpora -> 16 kHz mono WAV clips + manifest.csv
+scripts/fetch_zhagaram_tanglish.py    streams gated Tanglish audio into a review-only manifest
 scripts/split_data.py                 speaker-independent 70 / 15 / 15 train / validation / test split
 scripts/evaluate.py                   WER / CER per language pair, original vs fine-tuned model
 scripts/package_for_colab.py          zips train + validation (FLAC) for upload to Google Drive
@@ -22,14 +23,14 @@ outputs/   (not in git) evaluation results, Colab zip, fine-tuned model
 | Column | Meaning |
 |---|---|
 | `audio_path` | 16 kHz mono 16-bit WAV, 1-30 s |
-| `transcript` | original transcript exactly as published (Tamil in Tamil script) |
+| `transcript` | published transcript; gated Tanglish review rows contain a Whisper pseudo-transcript |
 | `training_text` | text the model learns: Malay-English unchanged; Tamil romanised Tanglish-style (`backend/src/services/tamil_romanisation.py`) |
 | `transcript_normalised` | lower-case, no punctuation, for scoring |
 | `language_pair` | `malay_english` or `tamil_english` |
 | `source`, `licence` | dataset id from `datasets.json` and its licence |
-| `speaker_id` | speaker (Emilia: episode + diarised speaker) |
+| `speaker_id` | speaker/group (Emilia: episode + diarised speaker; Tanglish: conversation ID) |
 | `duration` | seconds |
-| `is_code_mixed` | Malay-English only: heuristic flag (at least one clearly-English and one clearly-Malay word by `wordfreq` frequency). Not a human label |
+| `is_code_mixed` | Malay-English: heuristic flag; Tanglish: publisher tag. Neither is a human label |
 | `original_id` | file id in the source dataset |
 
 Dropped automatically: undecodable files, clips under 1 s or over 30 s, silent clips and exact audio duplicates.
@@ -44,6 +45,13 @@ pip install -r requirements.txt
 python scripts/prepare_data.py emilia --max-hours 30
 python scripts/prepare_data.py slr65  --max-hours 12
 python scripts/prepare_data.py slr127 --max-hours 18
+
+# Optional: gated Tanglish audio. Request/receive Zhagaram Labs whitelist approval first.
+hf auth login
+python scripts/fetch_zhagaram_tanglish.py --limit 500 --model small
+# Review data/review/zhagaramlabs_tamil_tanglish/manifest.csv:
+# correct transcript and training_text, then set review_status to "approved".
+python scripts/fetch_zhagaram_tanglish.py --promote-reviewed
 
 # 2. Split 70 / 15 / 15, speaker-independent
 python scripts/split_data.py
@@ -76,7 +84,8 @@ Restart the backend. The model then appears in the recognition model dropdown. F
 
 ## Limitations (state these in the FYP report)
 
-- **No public Tamil-English code-mixed speech corpus could be verified.** Tamil training data is monolingual read speech (SLR65, SLR127) with romanised targets. The model learns Tamil acoustics and romanised spelling from it, but not natural Tamil-English switching.
+- **No openly downloadable Tamil-English code-mixed speech corpus was verified.** Tamil training data is monolingual read speech (SLR65, SLR127) with romanised targets. The model learns Tamil acoustics and romanised spelling from it, but not natural Tamil-English switching.
+- **Zhagaram Labs Tanglish audio is gated and has no transcript field in its published schema.** The importer creates Whisper pseudo-transcripts under `data/review/`; they are not included in splits until corrected and marked approved. Keep the raw audio within the approved organization. Do not upload it to Colab/Kaggle or re-host it unless the dataset owner explicitly permits that use.
 - **Romanised Tamil comes from written Tamil.** Read-speech transcripts are formal written Tamil, so romanised targets look like `naan pogiren` rather than spoken `naan poren`.
 - **Emilia transcripts may be machine-generated** (the publisher does not say how they were made). Emilia is fine for training, but its test portion is not a human-verified benchmark. Report the SLR test results and your own recordings as the main human-labelled benchmark.
 - **Romanised Tamil has no single correct spelling** (`innikku` / `inniku`). `loose_wer` collapses doubled letters and `th/dh/zh` variants to reduce this effect; report both.

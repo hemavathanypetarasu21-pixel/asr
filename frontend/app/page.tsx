@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import BrandMark from "@/components/BrandMark";
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
@@ -94,7 +95,7 @@ export default function LandingPage() {
   const [malayEnglish] = dialectSamples;
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur">
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5" aria-label="Main">
           <BrandMark href={routes.home} />
@@ -111,10 +112,13 @@ export default function LandingPage() {
       </header>
 
       <main className="flex-1">
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr]">
+        <section className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
+          <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+          <span className="pointer-events-none absolute left-[38%] top-10 -z-10 h-28 w-28 rounded-full bg-warm-soft/60 blur-2xl" aria-hidden="true" />
           <div>
+            <BrandLogo className="mb-6 w-52 shadow-[0_24px_60px_-24px_rgb(90_60_220/0.55)] sm:w-60" />
             <p className="eyebrow">Speech recognition for Malaysian code-switching</p>
-            <h1 className="mt-3 text-3xl font-bold leading-[1.15] tracking-tight text-heading sm:text-4xl">
+            <h1 className="hero-title mt-3 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
               Speak Malay + English or Tamil + English. Understand it in English.
             </h1>
             <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">
@@ -132,7 +136,8 @@ export default function LandingPage() {
             </ul>
           </div>
 
-          <figure className="card p-4 text-[13px] shadow-[0_24px_60px_-20px_rgb(40_30_120/0.25)] sm:p-5" aria-label="Example analysis">
+          <figure className="relative card p-4 text-[13px] shadow-[0_30px_70px_-24px_rgba(73,82,180,0.38)] sm:p-5" aria-label="Example analysis">
+            <span className="absolute -right-5 -top-5 h-16 w-16 rounded-full bg-warm-soft blur-xl" aria-hidden="true" />
             <div className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-white" aria-hidden="true">
                 <Icon path={features[0].icon} />
@@ -173,7 +178,7 @@ export default function LandingPage() {
             </h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {dialectSamples.map((sample) => (
-                <article key={sample.dialect} className="card flex flex-col bg-canvas p-5 text-[13px]">
+                <article key={sample.dialect} className="card flex flex-col p-5 text-[13px]">
                   <div className="flex items-baseline justify-between">
                     <h3 className="text-lg font-bold text-heading">{sample.dialect}</h3>
                   </div>
@@ -214,7 +219,7 @@ export default function LandingPage() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-heading">Speak, save, analyse</h2>
             <ol className="mt-8 grid gap-4 md:grid-cols-3">
               {steps.map((step, index) => (
-                <li key={step.title} className="card bg-canvas p-5">
+                <li key={step.title} className="card p-5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{index + 1}</span>
                   <h3 className="mt-2.5 text-sm font-semibold text-heading">{step.title}</h3>
                   <p className="mt-1 text-[13px] leading-6 text-muted">{step.body}</p>
@@ -234,7 +239,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-canvas">
+      <footer className="border-t border-line bg-surface/70 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <BrandMark href={routes.home} />
           <nav className="flex gap-5" aria-label="Footer">

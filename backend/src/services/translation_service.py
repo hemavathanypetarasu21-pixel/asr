@@ -89,6 +89,8 @@ async def translate_to_english(transcript: str, dialect: str, model: str, api_ke
             )
     except errors.APIError as error:
         raise TranslationError(f"Translation with {model} failed: {error.message or error.status}") from error
+    except (OSError, TimeoutError) as error:
+        raise TranslationError(f"Translation with {model} could not reach Gemini: {error}") from error
 
     translation = (response.text or "").strip()
     if not translation:

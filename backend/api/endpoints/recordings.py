@@ -14,7 +14,7 @@ from api.schemas import (
 )
 from src.auth import CurrentUser
 from src.config import settings
-from src.services import audio_service, recording_service
+from src.services import audio_service, dataset_service, recording_service
 from src.services.recording_service import RecordingNotFoundError
 
 NOT_FOUND = HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Recording not found.")
@@ -74,11 +74,34 @@ async def save_transcript(user: CurrentUser, recording_id: str, update: Transcri
         document = await recording_service.save_corrected_transcript(user.id, recording_id, update.transcript)
     except RecordingNotFoundError as error:
         raise NOT_FOUND from error
+    await dataset_service.sync_transcript(document)
     return RecordingResponse.from_document(document)
+
+
+async def add_to_dataset(user: CurrentUser, recording_id: str) -> RecordingResponse:
+    try:
+        document = await recording_service.get_recording(user.id, recording_id)
+        await dataset_service.add_recording(document)
+    except RecordingNotFoundError as error:
+        raise NOT_FOUND from error
+    except dataset_service.TranscriptNotSavedError as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Save the corrected transcript before adding it to the dataset.") from error
+    return RecordingResponse.from_document(await recording_service.get_recording(user.id, recording_id))
+
+
+async def remove_from_dataset(user: CurrentUser, recording_id: str) -> RecordingResponse:
+    try:
+        document = await recording_service.get_recording(user.id, recording_id)
+    except RecordingNotFoundError as error:
+        raise NOT_FOUND from error
+    await dataset_service.remove_recording(document)
+    return RecordingResponse.from_document(await recording_service.get_recording(user.id, recording_id))
 
 
 async def delete_recording(user: CurrentUser, recording_id: str) -> None:
     try:
+        # A deleted recording is removed from the dataset too.
+        await dataset_service.remove_recording(await recording_service.get_recording(user.id, recording_id))
         await recording_service.delete_recording(user.id, recording_id)
     except RecordingNotFoundError as error:
         raise NOT_FOUND from error
